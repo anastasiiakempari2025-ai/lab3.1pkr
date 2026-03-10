@@ -1,0 +1,67 @@
+#include <iostream>
+using namespace std;
+
+struct Node
+{
+    int data;
+    Node* next1;
+    Node* next2;
+};
+
+int main()
+{
+    Node* p;
+    Node* n1;
+    Node* n2;
+    Node* n3;
+    Node* n4;
+
+    // створення вузлів
+    n1 = new Node;
+    n2 = new Node;
+    n3 = new Node;
+    n4 = new Node;
+
+    // введення даних
+    cout << "Enter value for node 1: ";
+    cin >> n1->data;
+
+    cout << "Enter value for node 2: ";
+    cin >> n2->data;
+
+    cout << "Enter value for node 3: ";
+    cin >> n3->data;
+
+    cout << "Enter value for node 4: ";
+    cin >> n4->data;
+
+    // початковий вказівник
+    p = n1;
+
+    // побудова структури за схемою
+    n1->next1 = n2;
+    n1->next2 = n3;
+
+    n2->next1 = n3;
+    n2->next2 = n1;
+
+    n3->next1 = NULL;
+    n3->next2 = n4;
+
+    n4->next1 = NULL;
+    n4->next2 = n3;
+
+    cout << "\nStructure created successfully!\n";
+
+    // знищення структури
+    delete n4;
+    delete n3;
+    delete n2;
+    delete n1;
+
+    p = NULL;
+
+    cout << "Memory freed.\n";
+
+    return 0;
+}
